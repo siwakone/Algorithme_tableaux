@@ -1,0 +1,67 @@
+
+
+PROCEDURE  Valeur_Distinctes()
+
+   VAR
+      tab1 : ARRAY_OF INTEGER[4] ; // Déclaration du tableau 2.
+      tab2 : ARRAY_OF INTEGER[5]; // Déclaration du tableau 2.
+      i, j : INTEGER; // declaration des index de parcours des tableau.
+      lasomme1 : ENTIER // Declaration de la somme des nombre du tableau 1 non trouver dans tableau 2
+      lasomme2 : ENTIER // Declaration de la somme des nombre du tableau 2 non trouver dans tableau 1
+      lasomme : ENTIER // Declaration de la somme des nombre non trouvés
+      Nontrouve: Booleen 
+   BEGIN
+   tab1 := {3, 1, 7, 9};
+   tab2 := {2, 4, 1, 9, 3};
+      lasomme1:=0
+      lasomme2:=0
+      lasomme:=0
+      Nontrouve:=0
+      j:=0
+      i:=0
+
+   //RECHERCHE ET SOMMATION DES VALEURS DU TABLEAU 1 QUI NE SONT PAS DANS LE TABLEAU 2
+   FOR i FROM 1 TO 4 STEP 1  DO   // the index of arrays start from 0;
+         j:=0
+         Nontrouve:=0
+         FOR j FROM 1 TO 5 STEP 1  DO
+            SI tab2[j]=tab1[i] ALORS
+               Nontrouve:=0  
+               SORTIR       
+            SINON
+               Nontrouve:=1
+            FINSI
+         END_FOR
+         //faire la somme des n premiers nombre du tableau 1 qu'on ne trouve pas dans le table 2
+         SI Nontrouve=1 ALORS 
+            lasomme1:=lasomme1+tab1[i]
+         FINSI
+
+   END_FOR
+
+   j:=0
+   i:=0
+   Nontrouve:=0
+   //RECHERCHE ET SOMMATION DES VALEURS DU TABLEAU 2 QUI NE SONT PAS DANS LE TABLEAU 1
+   FOR j FROM 1 TO 5 STEP 1  DO   // parcours du tableau 2;
+         i:=0
+         Nontrouve:=0
+         FOR i FROM 1 TO 5 STEP 1  DO
+            SI tab1[i]=tab2[j] ALORS
+               Nontrouve:=0  
+               SORTIR       
+            SINON
+               Nontrouve:=1
+            FINSI
+         END_FOR
+         //faire la somme des n premiers nombre du tableau 2 qu'on ne trouve pas dans le table 1
+         SI Nontrouve=1 ALORS 
+            lasomme2:=lasomme2+tab2[j]
+         FINSI
+
+   END_FOR
+
+   lasomme=lasomme1+lasomme2
+
+   ECRIT(la somme des nombre differents est)
+   AFFICHE(lasomme)
